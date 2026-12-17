@@ -29,19 +29,27 @@ void runMotor(int pinA, int pinB, int speedVal, bool forward) {
   }
 }
 
+int avancer (int distance, int speed){
+    analogWrite(IN1, 100);
+    digitalWrite(IN2, 0);
+    analogWrite(IN3, 100);
+    digitalWrite(IN4, 0);
+}
+
 void setup() {
   Serial.begin(115200);
   pinMode(IN1, OUTPUT);
   pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
-
   stopMotor(IN1, IN2);
   stopMotor(IN3, IN4);
   Serial.println("Pret pour le test des moteurs TT...");
+  
 }
 
 void loop() {
+  avancer(1000, 100);
   // Test Moteur A
   /*
   Serial.println("Moteur A -> Avant");
@@ -70,5 +78,10 @@ void loop() {
 
   Serial.println("Pause 3 secondes...");
   delay(3000);*/
+  runMotor(IN1, IN2, VITESSE_TEST, true);
+  runMotor(IN3, IN4, VITESSE_TEST, true);
+  delay(1200);
+  stopMotor(IN1, IN2);
+  stopMotor(IN3, IN4);
 }
 
